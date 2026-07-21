@@ -1,0 +1,23 @@
+    <h1 class = "text-5xl text-white relative bottom-20 left-80 text-nowrap "><%= @board.name %></h1>
+        <div class="flex gap-4">
+            <% @board.columns.each do |column| %>
+                    <div class="border border-gray-700 rounded-xl p-1">
+                        <span class="bg-purple-900 opacity-60 text-purple-100 text-sm rounded-xl p-2 px-3 py-2 relative top-20 left-43">
+                            <%= link_to "+ Add card", new_card_path(column_id: column.id) %>
+                        </span>
+                            <h2 class="text-white p-4 text-2xl"><%= column.name %></h2>
+                            <span class="bg-purple-900 opacity-60 text-purple-100 text-sm rounded-xl p-2 px-3 py-2 relative bottom-11 left-59 ">
+                                <%= column.cards.count %>
+                            </span>
+                                    <% column.cards.each do |card| %>
+                                        <div class="border-l-4 <%= card.color_class %> text-white bg-black border border <%card.color_class%> rounded-xl p-4 m-4 >">
+                                            <p class = "p-2 text-lg font-bold text-nowrap"><%= card.title %></p>
+                                            <p class = "p-2 text-s text-gray-600 text-nowrap"><%= card.category %></p>
+                                            <p class = "p-2 text-s text-gray-600 text-nowrap"><%= card.start_date %> → <%= card.end_date %></p>
+                                            <p class = "p-2 text-s text-white"><%= link_to "Edit", edit_card_path(card) %>
+                                                <%= link_to "Delete", card_path(card), data: { turbo_method: :delete } %></p>
+                                        </div>
+                            <% end %>
+                        </div>
+                <% end %>
+        </div>

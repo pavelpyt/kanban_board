@@ -1,0 +1,41 @@
+<div class = "text-white border border-gray-700 rounded-xl p-15 ">
+  <%= form_with model: @card do |f| %>
+    <div class ="text-m border border-gray-700 rounded-xl m-2 p-2" >
+      <p class="p-2 text-xs font-bold text-nowrap">
+        <%= f.label :title, "Card title" %>
+      </p>
+      <p class = "p-2 text-nowrap"><%= f.text_field :title %></p>
+    </div>
+    
+    <div class ="text-m border border-gray-700 rounded-xl m-2 p-2" >
+      <p class="p-2 text-xs font-bold text-nowrap">
+        <%= f.label :task, "Description" %>
+      </p>
+      <p class = "p-2 text-nowrap"><%= f.text_area :task %></p>
+    </div>
+
+    <div class ="text-m border border-gray-700 rounded-xl m-2 p-2" >
+      <p class="p-2 text-xs font-bold text-nowrap">
+        <%= f.label :category %>
+      </p>
+      <p class = "p-2 text-nowrap"><%= f.select :category, ["backend", "frontend", "devops", "research"], selected: @card.category %></p>
+    </div>
+
+    <div class ="text-m border border-gray-700 rounded-xl m-2 p-2" >
+      <p class="p-2 text-xs font-bold text-nowrap">
+          <%= f.label :column_id, "Column" %>
+      </p>
+      <p class = "p-2 text-nowrap"><%= f.collection_select :column_id, Column.all, :id, :name %></p>
+    </div>
+
+    <div class ="text-m border border-gray-700 rounded-xl m-2 p-2" >
+      <p class="p-2 text-xs font-bold text-nowrap">
+        <%= f.label :start_date %> → <%= f.label :end_date %>
+      </p>
+      <p class = "p-2 text-nowrap"><%= f.date_field :start_date %> → <%= f.date_field :end_date %></p>
+    </div>
+
+    <p class = "p-5 bg-purple-900 opacity-60 text-purple-100 text-sm rounded-xl"><%= f.submit%></p>
+
+  <% end %>
+</div>
